@@ -192,17 +192,29 @@ if __name__ == "__main__":
     print(f"  {'features used':<18} {baseline['n_features_used']:>14} {results['n_features_used']:>14}")
 
     # Plots
-    comparison_plot(
-        baseline, results,
-        feature_names, mask,
-        RESULTS_DIR / "comparison.png"
-    )
+    # comparison_plot(
+    #     baseline, results,
+    #     feature_names, mask,
+    #     RESULTS_DIR / "comparison.png"
+    # )
 
-    # Save
-    with open(RESULTS_DIR / "ga_svm_model.pkl", "wb") as f:
-        pickle.dump({"model": clf, "mask": mask, "C": best_chr["C"], "gamma": best_chr["gamma"]}, f)
-    with open(RESULTS_DIR / "ga_svm_results.json", "w") as f:
-        json.dump(results, f, indent=2)
+    # # Save
+    # with open(RESULTS_DIR / "ga_svm_model.pkl", "wb") as f:
+    #     pickle.dump({"model": clf, "mask": mask, "C": best_chr["C"], "gamma": best_chr["gamma"]}, f)
+    # with open(RESULTS_DIR / "ga_svm_results.json", "w") as f:
+    #     json.dump(results, f, indent=2)
 
-    print(f"\n[Day 5] ✓  GA-SVM trained. Features: {int(mask.sum())}/13, "
-          f"Accuracy: {results['accuracy']:.4f}, Time: {train_time:.4f}s")
+    # print(f"\n[Day 5] ✓  GA-SVM trained. Features: {int(mask.sum())}/13, "
+    #       f"Accuracy: {results['accuracy']:.4f}, Time: {train_time:.4f}s")
+
+
+with open(RESULTS_DIR / "ga_svm_results.json", "w") as f:
+    json.dump(results, f, indent=2)
+
+with open(RESULTS_DIR / "ga_svm_model.pkl", "wb") as f:
+    pickle.dump({
+        "model": clf,
+        "mask": mask,
+        "C": results["C"],
+        "gamma": results["gamma"]
+    }, f)

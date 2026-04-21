@@ -137,6 +137,11 @@ def speedup_plot(results, speedups, modes, out_path):
 
 
 def print_table(results, speedups, modes):
+    labels = {
+    "cpu": "CPU",
+    "cupy": "GPU (CuPy)",
+    "cuml": "GPU (cuML)"    
+    }
     print("\n" + "=" * 65)
     print("BENCHMARK RESULTS — Time per generation (seconds, mean over 3 runs)")
     print("=" * 65)

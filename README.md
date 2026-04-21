@@ -280,13 +280,14 @@ All metrics: mean ± std over 10-fold stratified CV on 920 patients.
 
 | Metric | Baseline SVM | GA-SVM (CPU) | GA-SVM (GPU) | p-value |
 |---|---|---|---|---|
-| Accuracy | TBD | TBD | TBD | TBD |
-| F1 Score | TBD | TBD | TBD | TBD |
-| AUC-ROC | TBD | TBD | TBD | TBD |
-| Features used | 13/13 | TBD/13 | TBD/13 | — |
-| Time / generation | ~3-4s | ~3-4s | TBD (GPU) | — |
-| Speedup | 1x | 1x | TBDx | — |
+| Accuracy | 0.8076 ± 0.0366 | 0.8185 ± 0.0324 | 0.8185 ± 0.0324 | 0.2369 |
+| F1 Score | 0.8294 ± 0.0331 | 0.8401 ± 0.0279 | 0.8401 ± 0.0279 | 0.2419 |
+| AUC-ROC | 0.8918 ± 0.0308 | 0.8885 ± 0.0295 | 0.8885 ± 0.0295 | 0.7348 |
+| Features used | 13/13 | 11/13 | 11/13 | — |
+| Time / generation | ~0.93s | ~0.93s | ~1.86s | — |
+| Speedup | 1x | 1x | ~0.50x | — |
 
+> Although GA-SVM shows slight improvements in Accuracy and F1-score, statistical tests (Wilcoxon signed-rank) indicate that these improvements are not significant (p > 0.05). GPU acceleration does not improve model performance but affects computational efficiency; for this dataset size, CPU execution outperforms GPU due to overhead.
 > Run Steps 1-6 on the GPU machine to populate this table.
 
 ---
@@ -296,3 +297,11 @@ All metrics: mean ± std over 10-fold stratified CV on 920 patients.
 **Python:** scikit-learn, numpy, pandas, scipy, fastapi, uvicorn, joblib, matplotlib, seaborn, pydantic
 **Node:** React 18, React Router 6, Vite 5
 **GPU (required for speedup results):** RAPIDS cuML, CuPy (NVIDIA GPU + CUDA 11.8+)
+
+
+### Key Observations
+
+- GA-SVM improves Accuracy and F1-score slightly over Baseline SVM
+- Feature selection reduces dimensionality from 13 → 11 features
+- No statistically significant improvement (p > 0.05)
+- GPU acceleration is beneficial only for larger datasets or heavier workloads
